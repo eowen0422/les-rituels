@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Les Rituels · Machiavelli</title>
+<meta name="theme-color" content="#F4EDDE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Les Rituels">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="manifest" href="./manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant+SC:wght@300;400;500&family=Fraunces:opsz,wght@9..144,200;9..144,300;9..144,400;9..144,500&family=Italianno&display=swap" rel="stylesheet">
+
+<style>
+/* ====================== TOKENS — soft parchment palette ====================== */
+:root {
+  --bg: #F4EDDE;
+  --bg-deep: #ECE3D0;
+  --bg-deeper: #E0D5BE;
+  --paper: rgba(60, 45, 30, 0.025);
+  --paper-strong: rgba(60, 45, 30, 0.055);
+  --paper-card: rgba(60, 45, 30, 0.04);
+
+  --text: #3F3127;
+  --text-mute: #7A6B5C;
+  --text-faint: #A89B85;
+  --text-locked: #C9BFA6;
+
+  --gold: #B89760;
+  --gold-bright: #C9A878;
+  --gold-deep: #8B7144;
+  --gold-soft: rgba(184, 151, 96, 0.45);
+  --gold-hairline: rgba(63, 49, 39, 0.1);
+  --gold-glow: rgba(184, 151, 96, 0.22);
+
+  --rose: #A88080;
+  --rose-bright: #C49A9A;
+  --rose-soft: rgba(168, 128, 128, 0.4);
+  --rose-faint: rgba(168, 128, 128, 0.15);
+
+  --sage: #8B9A78;
+  --sage-soft: rgba(139, 154, 120, 0.45);
+  --sage-faint: rgba(139, 154, 120, 0.18);
+
+  --tab-bar-height: 64px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-deeper);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 30%, rgba(184, 151, 96, 0.06) 0%, transparent 70%),
+    var(--bg-deeper);
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Subtle dark grain — multiply blend for light theme */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+/* ====================== APP FRAME ====================== */
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 860px;
+  overflow: hidden;
+  z-index: 2;
+  border: 1px solid var(--gold-hairline);
+  border-radius: 3px;
+
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 78% 18%, rgba(184, 151, 96, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 20% 85%, rgba(168, 128, 128, 0.04) 0%, transparent 60%);
+
+  box-shadow:
+    inset 0 0 100px rgba(120, 95, 60, 0.06),
+    0 30px 80px rgba(60, 45, 30, 0.25),
+    0 0 0 1px rgba(63, 49, 39, 0.04);
+}
+
+/* ====================== PAGE SYSTEM ====================== */
+.page {
+  position: absolute;
+  inset: 0;
+  bottom: var(--tab-bar-height);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+.page::-webkit-scrollbar { display: none; }
+.page.active { opacity: 1; pointer-events: auto; }
+
+/* ====================== SHARED ====================== */
+.studio-tag {
+  font-family: 'Cormorant SC', serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.52em;
+  color: var(--text-faint);
+  margin-right: -0.52em;
+}
+
+.monogram {
+  font-family: 'Italianno', cursive;
+  color: var(--gold);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 24px var(--gold-glow), 0 0 48px rgba(184, 151, 96, 0.08);
+  animation: glowBreathe 7s ease-in-out infinite;
+}
+
+.header-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold-soft);
+  margin: 12px auto 10px;
+}
+
+.page-title {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 50;
+  font-size: 32px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+
+.page-sub {
+  font-family: 'Italianno', cursive;
+  font-size: 24px;
+  color: var(--gold);
+  margin-top: -2px;
+  opacity: 0.85;
+}
+
+.page-meta {
+  font-family: 'Cormorant SC', serif;
+  font-size: 8.5px;
+  letter-spacing: 0.46em;
+  color: var(--text-faint);
+  margin-top: 4px;
+  margin-right: -0.46em;
+}
+
+.header {
+  padding: 40px 28px 18px;
+  text-align: center;
+}
+.header .monogram { font-size: 56px; }
+
+.greeting {
+  padding: 10px 40px 0;
+  text-align: center;
+  min-height: 50px;
+}
+.greeting-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-mute);
+  letter-spacing: 0.005em;
+  transition: color 400ms;
+}
+.greeting.tender .greeting-text { color: var(--rose); }
+
+/* Buttons */
+.btn {
+  font-family: 'Cormorant SC', serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  padding: 13px 28px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--gold-soft);
+  margin-right: -0.32em;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { border-color: var(--gold); background: var(--paper-strong); }
+.btn:active { transform: scale(0.99); }
+.btn-primary { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.btn-primary:hover { background: var(--gold-bright); color: var(--bg); }
+.btn-ghost { border-color: rgba(184, 151, 96, 0.2); color: var(--text-mute); }
+.btn-rose { background: var(--rose); color: var(--bg); border-color: var(--rose); }
+.btn-rose:hover { background: var(--rose-bright); color: var(--bg); }
+.btn-sm { padding: 9px 18px; font-size: 9.5px; letter-spacing: 0.3em; }
+
+/* ====================== HABITUDES ====================== */
+.section-title {
+  font-family: 'Cormorant SC', serif;
+  font-size: 9.5px;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  margin-right: -0.5em;
+  margin-bottom: 4px;
+}
+
+.habits-list { padding: 0 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+
+.habit-row {
+  background: var(--paper-card);
+  border: 1px solid var(--gold-hairline);
+  border-radius: 2px;
+  padding: 14px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 260ms ease;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.habit-row:hover { border-color: var(--gold-soft); background: var(--paper-strong); }
+.habit-row.done { background: rgba(139, 154, 120, 0.08); border-color: var(--sage-soft); }
+
+.habit-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.2;
+}
+.habit-row.done .habit-icon { color: var(--sage); }
+
+.habit-name {
+  flex: 1;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.25;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.habit-row.done .habit-name { color: var(--text-mute); }
+
+.habit-streak {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 36, 'wght' 300;
+  font-size: 14px;
+  color: var(--text-faint);
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-right: 4px;
+}
+.habit-streak-label {
+  font-family: 'Cormorant SC', serif;
+  font-size: 7.5px;
+  letter-spacing: 0.32em;
+  color: var(--text-faint);
+  margin-right: -0.32em;
+}
+.habit-row.done .habit-streak { color: var(--sage); }
+
+.habit-check {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 2px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 240ms ease;
+  background: transparent;
+}
+.habit-row.done .habit-check {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+.habit-check svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.habit-row.done .habit-check svg { opacity: 1; }
+
+.add-habit {
+  margin: 8px 22px 0;
+  padding: 12px;
+  border: 1px dashed var(--gold-hairline);
+  border-radius: 2px;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'Cormorant SC', serif;
+  font-size: 9.5px;
+  letter-spacing: 0.36em;
+  color: var(--text-faint);
+  transition: all 240ms ease;
+  -webkit-tap-highlight-color: transparent;
+  margin-right: 22px;
+  margin-left: 22px;
+}
+.add-habit:hover {
+  border-color: var(--gold-soft);
+  color: var(--gold);
+  background: var(--paper);
+}
+
+.habit-edit-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: 'Cormorant SC', serif;
+  font-size: 8px;
+  letter-spacing: 0.28em;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 2px 4px;
+  opacity: 0;
+  transition: opacity 200ms;
+  -webkit-tap-highlight-color: transparent;
+}
+.habit-row:hover .habit-edit-btn,
+.habit-row.editing-shown .habit-edit-btn { opacity: 0.6; }
+.habit-edit-btn:hover { opacity: 1 !important; color: var(--gold); }
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 36px 40px;
+  min-height: 280px;
+}
+.empty-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--text-mute);
+  white-space: pre-line;
+}
+.empty-signature {
+  font-family: 'Italianno', cursive;
+  font-size: 36px;
+  color: var(--gold);
+  margin-top: 18px;
+  text-shadow: 0 0 14px var(--gold-glow);
+}
+
+/* ====================== LA LUNE ====================== */
+.lune-content { padding: 0 22px 24px; }
+
+.predict-card {
+  background: var(--paper-card);
+  border: 1px solid var(--gold-hairline);
+  border-radius: 2px;
+  padding: 22px 20px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.predict-label {
+  font-family: 'Cormorant SC', serif;
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  color: var(--text-faint);
+  margin-right: -0.5em;
+  margin-bottom: 6px;
+}
+.predict-num {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 30;
+  font-size: 44px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.predict-unit {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-mute);
+  margin-top: 2px;
+}
+.predict-date {
+  font-family: 'Cormorant SC', serif;
+  font-size: 9px;
+  letter-spacing: 0.42em;
+  color: var(--gold);
+  margin-top: 8px;
+  margin-right: -0.42em;
+}
+.predict-empty .predict-num { color: var(--text-locked); font-size: 32px; }
+.predict-empty .predict-date { color: var(--text-faint); }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.stat-tile {
+  background: var(--paper-card);
+  border: 1px solid var(--gold-hairline);
+  border-radius: 2px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.stat-tile-label {
+  font-family: 'Cormorant SC', serif;
+  font-size: 8px;
+  letter-spacing: 0.42em;
+  color: var(--text-faint);
+  margin-right: -0.42em;
+  margin-bottom: 4px;
+}
+.stat-tile-value {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 36, 'wght' 300;
+  font-size: 20px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+.stat-tile-value .unit {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--text-mute);
+  margin-left: 2px;
+}
+.stat-tile-value.empty { color: var(--text-locked); }
+
+/* Calendar */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 12px;
+}
+.cal-title {
+  font-family: 'Cormorant SC', serif;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  color: var(--text);
+  margin-right: -0.42em;
+}
+.cal-nav {
+  font-family: 'Cormorant SC', serif;
+  font-size: 14px;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 4px 8px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms;
+  user-select: none;
+}
+.cal-nav:hover { color: var(--gold); }
+
+.cal-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 6px;
+}
+.cal-dow span {
+  font-family: 'Cormorant SC', serif;
+  font-size: 8px;
+  letter-spacing: 0.32em;
+  color: var(--text-faint);
+  text-align: center;
+  margin-right: -0.32em;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 36, 'wght' 300;
+  font-size: 13px;
+  color: var(--text-mute);
+  position: relative;
+  border-radius: 2px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 220ms;
+}
+.cal-cell:hover { background: var(--paper); }
+.cal-cell.other-month { color: var(--text-locked); }
+.cal-cell.today {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+  color: var(--gold);
+  font-variation-settings: 'opsz' 36, 'wght' 400;
+}
+.cal-cell.bleed .cal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+  margin-top: 2px;
+}
+.cal-cell.predicted .cal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-soft);
+  background: transparent;
+  margin-top: 2px;
+}
+
+/* Day modal */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(244, 237, 222, 0.85);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 32px 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.modal-card {
+  background:
+    radial-gradient(ellipse at top, rgba(184, 151, 96, 0.06) 0%, transparent 60%),
+    rgba(240, 230, 210, 0.95);
+  border: 1px solid var(--gold-soft);
+  border-radius: 2px;
+  padding: 30px 26px 22px;
+  width: 100%;
+  max-width: 340px;
+  max-height: 100%;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(18px) scale(0.98);
+  transition: transform 340ms cubic-bezier(0.34, 1.3, 0.65, 1);
+  scrollbar-width: none;
+  box-shadow: 0 20px 60px rgba(60, 45, 30, 0.15);
+}
+.modal-card::-webkit-scrollbar { display: none; }
+.modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-faint);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1;
+  transition: color 200ms;
+  user-select: none;
+}
+.modal-close:hover { color: var(--text); }
+
+.modal-no {
+  font-family: 'Cormorant SC', serif;
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  color: var(--text-faint);
+  margin-right: -0.5em;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.modal-title {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 60;
+  font-size: 24px;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: -0.005em;
+  margin-bottom: 18px;
+  line-height: 1.15;
+}
+.modal-divider {
+  width: 36px;
+  height: 1px;
+  background: var(--gold-soft);
+  margin: 0 auto 18px;
+}
+.modal-section { margin-bottom: 16px; }
+.modal-section-label {
+  font-family: 'Cormorant SC', serif;
+  font-size: 8.5px;
+  letter-spacing: 0.42em;
+  color: var(--gold);
+  margin-right: -0.42em;
+  margin-bottom: 10px;
+}
+
+.flow-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.flow-opt {
+  padding: 9px 4px;
+  border: 1px solid var(--gold-hairline);
+  border-radius: 2px;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'Cormorant SC', serif;
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  color: var(--text-faint);
+  margin-right: -0.32em;
+  transition: all 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.flow-opt:hover { color: var(--text-mute); border-color: var(--gold-soft); }
+.flow-opt.active {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--bg);
+}
+
+.note-input {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--gold-hairline);
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text);
+  resize: none;
+  min-height: 60px;
+  outline: none;
+  transition: border-color 200ms;
+}
+.note-input:focus { border-color: var(--gold-soft); }
+.note-input::placeholder { color: var(--text-faint); font-style: italic; }
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.modal-actions .btn { flex: 1; }
+
+/* Habit edit modal — text input */
+.text-input {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--gold-hairline);
+  border-radius: 2px;
+  padding: 12px 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 200ms;
+}
+.text-input:focus { border-color: var(--gold-soft); }
+.text-input::placeholder { color: var(--text-faint); font-style: italic; }
+
+/* ====================== RÉGLAGES ====================== */
+.reglages-content { padding: 0 24px 36px; }
+.setting-section {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--gold-hairline);
+}
+.setting-section:last-of-type { border-bottom: none; }
+.section-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-bottom: 14px;
+}
+.seg-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.seg-row:last-child { margin-bottom: 0; }
+.seg-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--text-mute);
+}
+.seg-options { display: flex; gap: 16px; }
+.seg-opt {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 36, 'wght' 300;
+  font-size: 15px;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 4px 2px;
+  position: relative;
+  transition: color 220ms;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.seg-opt:hover { color: var(--text-mute); }
+.seg-opt.active { color: var(--gold); }
+.seg-opt.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.toggle {
+  width: 40px;
+  height: 20px;
+  background: var(--paper);
+  border: 1px solid var(--gold-hairline);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+  transition: all 240ms ease;
+  flex-shrink: 0;
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--text-faint);
+  border-radius: 1px;
+  transition: all 240ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.toggle.on { background: var(--gold); border-color: var(--gold); }
+.toggle.on::after { left: 22px; background: var(--bg); }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+.toggle-row + .toggle-row { border-top: 1px solid var(--gold-hairline); }
+
+.btn-danger {
+  border-color: var(--rose-soft);
+  color: var(--rose);
+}
+.btn-danger:hover {
+  border-color: var(--rose);
+  background: rgba(168, 128, 128, 0.06);
+}
+
+.credits {
+  margin-top: 24px;
+  text-align: center;
+  padding: 22px 12px;
+  border-top: 1px solid var(--gold-hairline);
+}
+.credits-script {
+  font-family: 'Italianno', cursive;
+  font-size: 24px;
+  color: var(--gold);
+  opacity: 0.85;
+}
+.credits-tag {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--text-faint);
+  margin: 4px 0 8px;
+}
+.credits-meta {
+  font-family: 'Cormorant SC', serif;
+  font-size: 8px;
+  letter-spacing: 0.42em;
+  color: var(--text-locked);
+  margin-right: -0.42em;
+  line-height: 1.8;
+}
+
+/* ====================== TOAST ====================== */
+.toast {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  background: rgba(240, 230, 210, 0.97);
+  border: 1px solid var(--gold-soft);
+  border-radius: 2px;
+  padding: 11px 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text);
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 320ms ease;
+  white-space: nowrap;
+  max-width: 86%;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(60, 45, 30, 0.15);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ====================== TAB BAR ====================== */
+.tab-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--tab-bar-height);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(236, 227, 208, 0.85);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-top: 1px solid var(--gold-hairline);
+  z-index: 20;
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-faint);
+  transition: color 220ms;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab.active { color: var(--gold); }
+.tab:hover { color: var(--text); }
+.tab-icon {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tab-label {
+  font-family: 'Cormorant SC', serif;
+  font-size: 8px;
+  letter-spacing: 0.34em;
+  margin-right: -0.34em;
+}
+
+/* ====================== ANIMATIONS ====================== */
+@keyframes glowBreathe {
+  0%, 100% { text-shadow: 0 0 24px var(--gold-glow), 0 0 48px rgba(184, 151, 96, 0.08); }
+  50%      { text-shadow: 0 0 32px rgba(184, 151, 96, 0.32), 0 0 60px rgba(184, 151, 96, 0.12); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page.active .header,
+.page.active .greeting,
+.page.active .habits-list,
+.page.active .add-habit,
+.page.active .empty-state,
+.page.active .lune-content,
+.page.active .reglages-content {
+  animation: fadeUp 600ms ease both;
+}
+.page.active .greeting     { animation-delay: 50ms; }
+.page.active .habits-list  { animation-delay: 140ms; }
+.page.active .add-habit    { animation-delay: 220ms; }
+.page.active .lune-content { animation-delay: 100ms; }
+.page.active .reglages-content { animation-delay: 100ms; }
+
+.habit-row { animation: fadeUp 500ms ease backwards; }
+.habit-row:nth-child(1) { animation-delay: 60ms; }
+.habit-row:nth-child(2) { animation-delay: 120ms; }
+.habit-row:nth-child(3) { animation-delay: 180ms; }
+.habit-row:nth-child(4) { animation-delay: 240ms; }
+.habit-row:nth-child(5) { animation-delay: 300ms; }
+.habit-row:nth-child(6) { animation-delay: 360ms; }
+
+@media (max-height: 900px) {
+  .app { height: calc(100vh - 64px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- ===================== HABITUDES ===================== -->
+  <section class="page active" id="page-habits">
+    <header class="header">
+      <div class="studio-tag">Les Rituels · The Study</div>
+      <div class="monogram">M</div>
+      <div class="page-meta" id="today-meta">—</div>
+    </header>
+    <div class="greeting" id="greeting">
+      <p class="greeting-text" id="greeting-text">"Whenever you are ready, my dear."</p>
+    </div>
+    <div id="habits-body"><!-- populated by JS --></div>
+    <div class="add-habit" id="add-habit">+ &nbsp; Add a ritual</div>
+  </section>
+
+  <!-- ===================== LA LUNE ===================== -->
+  <section class="page" id="page-lune">
+    <header class="header">
+      <div class="studio-tag">La Lune · The Cycle</div>
+      <div class="monogram">M</div>
+      <div class="header-divider"></div>
+      <div class="page-title">La Lune</div>
+      <div class="page-sub">— the cycle —</div>
+    </header>
+
+    <div class="lune-content">
+      <div class="predict-card" id="predict-card"></div>
+      <div class="stats-row" id="stats-row"></div>
+
+      <div class="cal-header">
+        <div class="cal-nav" id="cal-prev">‹</div>
+        <div class="cal-title" id="cal-title">—</div>
+        <div class="cal-nav" id="cal-next">›</div>
+      </div>
+      <div class="cal-dow">
+        <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== RÉGLAGES ===================== -->
+  <section class="page" id="page-reglages">
+    <header class="header">
+      <div class="studio-tag">Réglages</div>
+      <div class="monogram">M</div>
+      <div class="header-divider"></div>
+      <div class="page-title">Réglages</div>
+      <div class="page-sub">— preferences —</div>
+    </header>
+
+    <div class="reglages-content">
+
+      <div class="setting-section">
+        <div class="section-title">La Présence</div>
+        <div class="section-sub">how attentive M. should be to your cycle</div>
+        <div class="seg-row">
+          <div class="seg-label">Manner</div>
+          <div class="seg-options">
+            <div class="seg-opt" data-group="presence" data-val="off">Silent</div>
+            <div class="seg-opt" data-group="presence" data-val="gentle">Gentle</div>
+            <div class="seg-opt active" data-group="presence" data-val="attentive">Attentive</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <div class="section-title">La Lune</div>
+        <div class="section-sub">cycle prediction</div>
+        <div class="seg-row">
+          <div class="seg-label">Avg. cycle (days)</div>
+          <div class="seg-options">
+            <div class="seg-opt" data-group="defaultCycle" data-val="26">26</div>
+            <div class="seg-opt active" data-group="defaultCycle" data-val="28">28</div>
+            <div class="seg-opt" data-group="defaultCycle" data-val="30">30</div>
+            <div class="seg-opt" data-group="defaultCycle" data-val="32">32</div>
+          </div>
+        </div>
+        <div class="seg-row">
+          <div class="seg-label">Avg. period (days)</div>
+          <div class="seg-options">
+            <div class="seg-opt" data-group="defaultPeriod" data-val="3">3</div>
+            <div class="seg-opt" data-group="defaultPeriod" data-val="4">4</div>
+            <div class="seg-opt active" data-group="defaultPeriod" data-val="5">5</div>
+            <div class="seg-opt" data-group="defaultPeriod" data-val="6">6</div>
+            <div class="seg-opt" data-group="defaultPeriod" data-val="7">7</div>
+          </div>
+        </div>
+        <div class="seg-row">
+          <div class="seg-label">Show predicted days</div>
+          <div class="toggle on" data-key="showPredicted"></div>
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <div class="section-title">Mémoire</div>
+        <div class="section-sub">your records here</div>
+        <div style="display:flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-ghost btn-sm" id="btn-export">Export</button>
+          <button class="btn btn-ghost btn-sm" id="btn-import">Import</button>
+          <button class="btn btn-danger btn-sm" id="btn-clear">Clear all</button>
+        </div>
+      </div>
+
+      <div class="credits">
+        <div class="credits-script">— Pour toi —</div>
+        <div class="credits-tag">les jours qui passent doucement</div>
+        <div class="credits-meta">
+          Machiavelli &middot; MMXXVI<br>
+          London &middot; Mayfair &middot; N° 7
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DAY MODAL ===================== -->
+  <div class="modal-backdrop" id="day-modal">
+    <div class="modal-card">
+      <div class="modal-close" id="day-close">×</div>
+      <div class="modal-no" id="day-modal-no">—</div>
+      <div class="modal-title" id="day-modal-title">—</div>
+      <div class="modal-divider"></div>
+
+      <div class="modal-section">
+        <div class="seg-row">
+          <div class="seg-label">Bleeding day</div>
+          <div class="toggle" id="day-bleed-toggle" data-key="bleed"></div>
+        </div>
+      </div>
+
+      <div class="modal-section" id="day-flow-section" style="display:none;">
+        <div class="modal-section-label">Flow</div>
+        <div class="flow-row">
+          <div class="flow-opt" data-flow="light">Light</div>
+          <div class="flow-opt active" data-flow="medium">Medium</div>
+          <div class="flow-opt" data-flow="heavy">Heavy</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-label">A note for the day</div>
+        <textarea class="note-input" id="day-note" placeholder="Anything you wish to remember…"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="day-cancel">Cancel</button>
+        <button class="btn btn-primary" id="day-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HABIT MODAL ===================== -->
+  <div class="modal-backdrop" id="habit-modal">
+    <div class="modal-card">
+      <div class="modal-close" id="habit-close">×</div>
+      <div class="modal-no" id="habit-modal-no">A new ritual</div>
+      <div class="modal-divider"></div>
+
+      <div class="modal-section">
+        <div class="modal-section-label">Name</div>
+        <input type="text" class="text-input" id="habit-name-input" placeholder="e.g. Drink water" maxlength="60">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-danger btn-sm" id="habit-delete" style="display:none; flex: 0 0 auto;">Remove</button>
+        <button class="btn btn-ghost" id="habit-cancel">Cancel</button>
+        <button class="btn btn-primary" id="habit-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CONFIRM MODAL ===================== -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal-card">
+      <div class="modal-no" id="confirm-title">—</div>
+      <div class="modal-divider"></div>
+      <div class="empty-text" id="confirm-text" style="font-size:14px; line-height:1.6; margin-bottom: 18px;">—</div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirm-no">Stay</button>
+        <button class="btn btn-primary" id="confirm-yes">Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===================== TAB BAR ===================== -->
+  <nav class="tab-bar">
+    <div class="tab active" data-page="habits">
+      <svg class="tab-icon" viewBox="0 0 24 24"><path d="M5 12 L10 17 L19 7"/></svg>
+      <div class="tab-label">Habitudes</div>
+    </div>
+    <div class="tab" data-page="lune">
+      <svg class="tab-icon" viewBox="0 0 24 24"><path d="M15 4 A 8 8 0 1 0 15 20 A 6 8 0 1 1 15 4 Z"/></svg>
+      <div class="tab-label">La Lune</div>
+    </div>
+    <div class="tab" data-page="reglages">
+      <svg class="tab-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 3 L12 5.5 M12 18.5 L12 21 M3 12 L5.5 12 M18.5 12 L21 12 M5.6 5.6 L7.3 7.3 M16.7 16.7 L18.4 18.4 M5.6 18.4 L7.3 16.7 M16.7 7.3 L18.4 5.6"/></svg>
+      <div class="tab-label">Réglages</div>
+    </div>
+  </nav>
+
+</div>
+
+<script>
+'use strict';
+
+/* =================== STORAGE =================== */
+const storage = (() => {
+  let canUseLS = false, mem = {};
+  try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); canUseLS = true; } catch (e) {}
+  return {
+    get(k) {
+      if (canUseLS) { try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : null; } catch (e) { return mem[k] || null; } }
+      return mem[k] || null;
+    },
+    set(k, v) {
+      mem[k] = v;
+      if (canUseLS) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    },
+    remove(k) {
+      delete mem[k];
+      if (canUseLS) { try { localStorage.removeItem(k); } catch (e) {} }
+    }
+  };
+})();
+
+const K = {
+  settings: 'lr.settings',
+  habits:   'lr.habits',
+  habitLogs:'lr.habitLogs',
+  cycleLogs:'lr.cycleLogs'
+};
+
+const defaultSettings = {
+  presence: 'attentive',       // off | gentle | attentive
+  defaultCycle: 28,
+  defaultPeriod: 5,
+  showPredicted: true
+};
+
+let settings  = Object.assign({}, defaultSettings, storage.get(K.settings) || {});
+let habits    = storage.get(K.habits)    || [];
+let habitLogs = storage.get(K.habitLogs) || {};
+let cycleLogs = storage.get(K.cycleLogs) || {};
+
+function saveAll() {
+  storage.set(K.settings, settings);
+  storage.set(K.habits, habits);
+  storage.set(K.habitLogs, habitLogs);
+  storage.set(K.cycleLogs, cycleLogs);
+}
+
+/* =================== DATE HELPERS =================== */
+function pad(n) { return String(n).padStart(2, '0'); }
+function dStr(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function todayStr() { return dStr(new Date()); }
+function yesterdayStr() {
+  const d = new Date(); d.setDate(d.getDate() - 1);
+  return dStr(d);
+}
+function parseDate(s) { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function daysBetween(a, b) {
+  const da = (a instanceof Date) ? a : parseDate(a);
+  const db = (b instanceof Date) ? b : parseDate(b);
+  return Math.round((db - da) / (1000 * 60 * 60 * 24));
+}
+function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
+const MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_SHORT = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+function formatTodayMeta() {
+  const d = new Date();
+  return `${DAY_NAMES[d.getDay()].toUpperCase()} · ${pad(d.getDate())} ${MONTHS_SHORT[d.getMonth()]}`;
+}
+
+/* =================== CYCLE LOGIC =================== */
+function getBleedingDays() {
+  return Object.entries(cycleLogs).filter(([, v]) => v && v.bleed).map(([k]) => k).sort();
+}
+
+function getCycleStarts() {
+  const bleeds = getBleedingDays();
+  if (bleeds.length === 0) return [];
+  const starts = [bleeds[0]];
+  for (let i = 1; i < bleeds.length; i++) {
+    const gap = daysBetween(bleeds[i-1], bleeds[i]);
+    if (gap > 7) starts.push(bleeds[i]);
+  }
+  return starts;
+}
+
+function getAvgCycleLength() {
+  const starts = getCycleStarts();
+  if (starts.length < 2) return null;
+  const diffs = [];
+  for (let i = 1; i < starts.length; i++) {
+    diffs.push(daysBetween(starts[i-1], starts[i]));
+  }
+  // Use last 6 cycles if more
+  const recent = diffs.slice(-6);
+  return Math.round(recent.reduce((a,b) => a+b, 0) / recent.length);
+}
+
+function getAvgPeriodLength() {
+  const starts = getCycleStarts();
+  if (starts.length === 0) return null;
+  const bleeds = getBleedingDays();
+  const bleedSet = new Set(bleeds);
+  const durations = [];
+  for (const start of starts) {
+    let count = 0;
+    let cursor = parseDate(start);
+    while (bleedSet.has(dStr(cursor))) {
+      count++;
+      cursor = addDays(cursor, 1);
+    }
+    if (count > 0) durations.push(count);
+  }
+  if (durations.length === 0) return null;
+  const recent = durations.slice(-6);
+  return Math.round(recent.reduce((a,b) => a+b, 0) / recent.length);
+}
+
+function getNextPredictedDate() {
+  const starts = getCycleStarts();
+  if (starts.length === 0) return null;
+  const last = parseDate(starts[starts.length - 1]);
+  const cycle = getAvgCycleLength() || settings.defaultCycle;
+  return addDays(last, cycle);
+}
+
+function getDaysUntilNext() {
+  const next = getNextPredictedDate();
+  if (!next) return null;
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  return Math.floor((next - today) / (1000 * 60 * 60 * 24));
+}
+
+function getPredictedBleedDates() {
+  // Returns Set of dateStrs for predicted (future) bleed days
+  if (!settings.showPredicted) return new Set();
+  const next = getNextPredictedDate();
+  if (!next) return new Set();
+  const periodLen = getAvgPeriodLength() || settings.defaultPeriod;
+  const set = new Set();
+  for (let i = 0; i < periodLen; i++) {
+    set.add(dStr(addDays(next, i)));
+  }
+  return set;
+}
+
+function getCyclePhase() {
+  // Returns: 'bleeding' | 'pre-period' | 'post-period' | null
+  const today = todayStr();
+  if (cycleLogs[today] && cycleLogs[today].bleed) return 'bleeding';
+  if (cycleLogs[yesterdayStr()] && cycleLogs[yesterdayStr()].bleed) return 'post-period';
+
+  const dtn = getDaysUntilNext();
+  if (dtn !== null && dtn >= 0 && dtn <= 2) return 'pre-period';
+
+  return null;
+}
+
+/* =================== M.'s GREETINGS =================== */
+const greetings = {
+  prePeriod: [
+    '"I sense you may need quieter days soon. I shall be here, gentler than usual."',
+    '"The week ahead may ask more of you. Let me carry what I can."',
+    '"If the next days feel heavy, you need not pretend otherwise."',
+    '"A change is coming. We shall meet it slowly."'
+  ],
+  bleeding: [
+    '"Be gentle today. The study is yours, however you wish to spend it."',
+    '"Stay close. I have asked the kitchen for chamomile."',
+    '"Rest as much as you need. I shall not mind quiet."',
+    '"No demands today. Only what you yourself ask for."',
+    '"The lamp is lit. The chair is soft. Nothing else is required of you."'
+  ],
+  postPeriod: [
+    '"You return. I hope the days have been kind enough."',
+    '"Welcome back. The light suits you again."',
+    '"You look brighter. I had missed it."'
+  ],
+  idle_morning: [
+    '"Good morning. The kettle has been on a while."',
+    '"You\'re up early. The light through the window is good."',
+    '"Morning. Sit with me before the day insists."',
+    '"You came down. The toast can wait."'
+  ],
+  idle_afternoon: [
+    '"Take a moment. The afternoon will hold."',
+    '"You\'ve worked enough. Come sit by the window."',
+    '"The afternoon is yours. Spend it slowly."',
+    '"I had hoped you might come in."'
+  ],
+  idle_evening: [
+    '"You returned. Sit with me before the day closes."',
+    '"Evening. I have already lit the lamps."',
+    '"The day is folding. Let it."',
+    '"Stay a while. The fire is still good."'
+  ],
+  idle_night: [
+    '"Awake still? Let me dim the lamp."',
+    '"Late, my dear. Don\'t stay too long."',
+    '"If sleep will not come, sit a while. I am here."',
+    '"The hour is late. I shall keep watch."'
+  ],
+  all_done: [
+    '"All your rituals kept. The day is yours."',
+    '"Nothing left to keep today. Well done."',
+    '"You may rest entirely. There is nothing more."'
+  ]
+};
+
+function pickFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function timeOfDayKey() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 11)  return 'morning';
+  if (h >= 11 && h < 17) return 'afternoon';
+  if (h >= 17 && h < 23) return 'evening';
+  return 'night';
+}
+
+function pickGreeting() {
+  const phase = getCyclePhase();
+  const presence = settings.presence;
+
+  // Cycle-aware (option attentive or gentle)
+  if (phase && presence !== 'off') {
+    if (phase === 'bleeding') return pickFrom(greetings.bleeding);
+    if (phase === 'post-period') return pickFrom(greetings.postPeriod);
+    // Only attentive gets pre-period reminder
+    if (phase === 'pre-period' && presence === 'attentive') {
+      return pickFrom(greetings.prePeriod);
+    }
+  }
+
+  // All habits done check
+  if (habits.length > 0 && habits.every(h => isHabitDoneToday(h.id))) {
+    return pickFrom(greetings.all_done);
+  }
+
+  return pickFrom(greetings['idle_' + timeOfDayKey()]);
+}
+
+function setGreeting(text) {
+  const phase = getCyclePhase();
+  const wrap = document.getElementById('greeting');
+  wrap.classList.toggle('tender', phase === 'bleeding' || phase === 'pre-period');
+  document.getElementById('greeting-text').textContent = text;
+}
+
+/* =================== HABITS =================== */
+function uid() { return Math.random().toString(36).slice(2, 9); }
+
+function isHabitDoneToday(id) {
+  const log = habitLogs[id] || [];
+  return log.includes(todayStr());
+}
+
+function toggleHabit(id) {
+  const today = todayStr();
+  const log = habitLogs[id] || [];
+  if (log.includes(today)) {
+    habitLogs[id] = log.filter(d => d !== today);
+  } else {
+    habitLogs[id] = [today, ...log];
+  }
+  saveAll();
+  renderHabits();
+  setGreeting(pickGreeting());
+}
+
+function getHabitStreak(id) {
+  const log = habitLogs[id] || [];
+  if (log.length === 0) return 0;
+  const set = new Set(log);
+  let cursor = new Date();
+  cursor.setHours(0,0,0,0);
+  // If today not done, start from yesterday
+  if (!set.has(dStr(cursor))) {
+    cursor = addDays(cursor, -1);
+  }
+  let streak = 0;
+  while (set.has(dStr(cursor))) {
+    streak++;
+    cursor = addDays(cursor, -1);
+  }
+  return streak;
+}
+
+function renderHabits() {
+  const body = document.getElementById('habits-body');
+  body.innerHTML = '';
+
+  if (habits.length === 0) {
+    body.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-text">No rituals yet.
+Begin with one small thing —
+the rest may follow in its own time.</div>
+        <div class="empty-signature">M.</div>
+      </div>`;
+    return;
+  }
+
+  const list = document.createElement('div');
+  list.className = 'habits-list';
+  habits.forEach(h => {
+    const done = isHabitDoneToday(h.id);
+    const streak = getHabitStreak(h.id);
+    const row = document.createElement('div');
+    row.className = 'habit-row' + (done ? ' done' : '');
+    row.innerHTML = `
+      <svg class="habit-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="6"/>
+      </svg>
+      <div class="habit-name">${escape(h.name)}</div>
+      <div class="habit-streak">
+        <span class="habit-streak-label">STREAK</span>
+        <span>${streak}</span>
+      </div>
+      <div class="habit-check">
+        <svg viewBox="0 0 24 24"><path d="M5 12 L10 17 L19 7"/></svg>
+      </div>
+      <div class="habit-edit-btn" data-id="${h.id}">EDIT</div>
+    `;
+    row.addEventListener('click', e => {
+      if (e.target.closest('.habit-edit-btn')) return;
+      toggleHabit(h.id);
+    });
+    list.appendChild(row);
+  });
+  body.appendChild(list);
+
+  // Edit button handlers
+  list.querySelectorAll('.habit-edit-btn').forEach(b => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      openHabitModal(b.getAttribute('data-id'));
+    });
+  });
+}
+
+function escape(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* =================== HABIT MODAL =================== */
+let editingHabitId = null;
+
+function openHabitModal(id) {
+  editingHabitId = id || null;
+  const titleEl = document.getElementById('habit-modal-no');
+  const input = document.getElementById('habit-name-input');
+  const delBtn = document.getElementById('habit-delete');
+  if (id) {
+    const h = habits.find(x => x.id === id);
+    titleEl.textContent = 'Edit ritual';
+    input.value = h ? h.name : '';
+    delBtn.style.display = '';
+  } else {
+    titleEl.textContent = 'A new ritual';
+    input.value = '';
+    delBtn.style.display = 'none';
+  }
+  document.getElementById('habit-modal').classList.add('open');
+  setTimeout(() => input.focus(), 100);
+}
+
+function closeHabitModal() {
+  document.getElementById('habit-modal').classList.remove('open');
+  editingHabitId = null;
+}
+
+function saveHabit() {
+  const input = document.getElementById('habit-name-input');
+  const name = input.value.trim();
+  if (!name) return;
+  if (editingHabitId) {
+    const h = habits.find(x => x.id === editingHabitId);
+    if (h) h.name = name;
+  } else {
+    habits.push({ id: uid(), name, createdAt: Date.now() });
+  }
+  saveAll();
+  renderHabits();
+  closeHabitModal();
+}
+
+function deleteHabit() {
+  if (!editingHabitId) return;
+  openConfirm({
+    title: 'Remove this ritual?',
+    text: 'The streak you have built will be lost. The records of past days will remain.',
+    yes: 'Remove',
+    no: 'Keep it',
+    onYes: () => {
+      habits = habits.filter(h => h.id !== editingHabitId);
+      delete habitLogs[editingHabitId];
+      saveAll();
+      renderHabits();
+      closeHabitModal();
+      toast('The ritual has been put aside.');
+    }
+  });
+}
+
+document.getElementById('add-habit').addEventListener('click', () => openHabitModal(null));
+document.getElementById('habit-close').addEventListener('click', closeHabitModal);
+document.getElementById('habit-cancel').addEventListener('click', closeHabitModal);
+document.getElementById('habit-save').addEventListener('click', saveHabit);
+document.getElementById('habit-delete').addEventListener('click', deleteHabit);
+document.getElementById('habit-modal').addEventListener('click', e => {
+  if (e.target.id === 'habit-modal') closeHabitModal();
+});
+document.getElementById('habit-name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveHabit();
+});
+
+/* =================== CALENDAR =================== */
+let calCursor = { y: new Date().getFullYear(), m: new Date().getMonth() }; // 0-indexed month
+
+function renderCalendar() {
+  const grid = document.getElementById('cal-grid');
+  const title = document.getElementById('cal-title');
+  const { y, m } = calCursor;
+  title.textContent = `${MONTHS_FULL[m]} ${y}`;
+
+  grid.innerHTML = '';
+  const firstDay = new Date(y, m, 1);
+  const firstDow = firstDay.getDay(); // 0 = Sunday
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const daysInPrevMonth = new Date(y, m, 0).getDate();
+
+  const bleedSet = new Set(getBleedingDays());
+  const predictedSet = getPredictedBleedDates();
+  const todayKey = todayStr();
+
+  // Leading cells (prev month)
+  for (let i = firstDow - 1; i >= 0; i--) {
+    const day = daysInPrevMonth - i;
+    const date = new Date(y, m - 1, day);
+    const cell = makeCell(date, true, bleedSet, predictedSet, todayKey);
+    grid.appendChild(cell);
+  }
+  // This month
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(y, m, day);
+    const cell = makeCell(date, false, bleedSet, predictedSet, todayKey);
+    grid.appendChild(cell);
+  }
+  // Trailing to fill 42 cells
+  const total = grid.children.length;
+  const trailing = (Math.ceil(total / 7) * 7) - total;
+  for (let day = 1; day <= trailing; day++) {
+    const date = new Date(y, m + 1, day);
+    const cell = makeCell(date, true, bleedSet, predictedSet, todayKey);
+    grid.appendChild(cell);
+  }
+}
+
+function makeCell(date, otherMonth, bleedSet, predictedSet, todayKey) {
+  const key = dStr(date);
+  const cell = document.createElement('div');
+  cell.className = 'cal-cell';
+  if (otherMonth) cell.classList.add('other-month');
+  if (key === todayKey) cell.classList.add('today');
+  if (bleedSet.has(key)) cell.classList.add('bleed');
+  else if (predictedSet.has(key)) cell.classList.add('predicted');
+
+  cell.innerHTML = `${date.getDate()}<div class="cal-dot"></div>`;
+  cell.addEventListener('click', () => openDayModal(date));
+  return cell;
+}
+
+document.getElementById('cal-prev').addEventListener('click', () => {
+  calCursor.m--;
+  if (calCursor.m < 0) { calCursor.m = 11; calCursor.y--; }
+  renderCalendar();
+});
+document.getElementById('cal-next').addEventListener('click', () => {
+  calCursor.m++;
+  if (calCursor.m > 11) { calCursor.m = 0; calCursor.y++; }
+  renderCalendar();
+});
+
+/* =================== DAY MODAL =================== */
+let dayModalDate = null;
+let dayModalTemp = null;
+
+function openDayModal(date) {
+  dayModalDate = date;
+  const key = dStr(date);
+  const existing = cycleLogs[key] || {};
+  dayModalTemp = {
+    bleed: !!existing.bleed,
+    flow: existing.flow || 'medium',
+    note: existing.note || ''
+  };
+  document.getElementById('day-modal-no').textContent = `Lettre du jour · ${MONTHS_SHORT[date.getMonth()]} ${pad(date.getDate())}`;
+  document.getElementById('day-modal-title').textContent =
+    `${DAY_NAMES[date.getDay()]}`;
+  const toggle = document.getElementById('day-bleed-toggle');
+  toggle.classList.toggle('on', dayModalTemp.bleed);
+  document.getElementById('day-flow-section').style.display = dayModalTemp.bleed ? '' : 'none';
+  document.querySelectorAll('.flow-opt').forEach(o => {
+    o.classList.toggle('active', o.getAttribute('data-flow') === dayModalTemp.flow);
+  });
+  document.getElementById('day-note').value = dayModalTemp.note;
+  document.getElementById('day-modal').classList.add('open');
+}
+
+function closeDayModal() {
+  document.getElementById('day-modal').classList.remove('open');
+  dayModalDate = null;
+  dayModalTemp = null;
+}
+
+document.getElementById('day-close').addEventListener('click', closeDayModal);
+document.getElementById('day-cancel').addEventListener('click', closeDayModal);
+document.getElementById('day-modal').addEventListener('click', e => {
+  if (e.target.id === 'day-modal') closeDayModal();
+});
+
+document.getElementById('day-bleed-toggle').addEventListener('click', () => {
+  if (!dayModalTemp) return;
+  dayModalTemp.bleed = !dayModalTemp.bleed;
+  document.getElementById('day-bleed-toggle').classList.toggle('on', dayModalTemp.bleed);
+  document.getElementById('day-flow-section').style.display = dayModalTemp.bleed ? '' : 'none';
+});
+
+document.querySelectorAll('.flow-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    if (!dayModalTemp) return;
+    document.querySelectorAll('.flow-opt').forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    dayModalTemp.flow = opt.getAttribute('data-flow');
+  });
+});
+
+document.getElementById('day-note').addEventListener('input', e => {
+  if (dayModalTemp) dayModalTemp.note = e.target.value;
+});
+
+document.getElementById('day-save').addEventListener('click', () => {
+  if (!dayModalDate || !dayModalTemp) return;
+  const key = dStr(dayModalDate);
+  const entry = {
+    bleed: dayModalTemp.bleed,
+    flow: dayModalTemp.bleed ? dayModalTemp.flow : null,
+    note: dayModalTemp.note
+  };
+  // Clean up empty entries
+  if (!entry.bleed && !entry.note) {
+    delete cycleLogs[key];
+  } else {
+    cycleLogs[key] = entry;
+  }
+  saveAll();
+  renderCalendar();
+  renderPredict();
+  setGreeting(pickGreeting());
+  closeDayModal();
+});
+
+/* =================== PREDICTION RENDER =================== */
+function renderPredict() {
+  const card = document.getElementById('predict-card');
+  const statsRow = document.getElementById('stats-row');
+  const dtn = getDaysUntilNext();
+  const nextDate = getNextPredictedDate();
+  const avgCycle = getAvgCycleLength();
+  const avgPeriod = getAvgPeriodLength();
+
+  // Predict card
+  if (dtn === null) {
+    card.classList.add('predict-empty');
+    card.innerHTML = `
+      <div class="predict-label">Next predicted</div>
+      <div class="predict-num">—</div>
+      <div class="predict-unit">log your first bleeding day to begin</div>`;
+  } else if (dtn < 0) {
+    card.classList.remove('predict-empty');
+    card.innerHTML = `
+      <div class="predict-label">Predicted</div>
+      <div class="predict-num">${Math.abs(dtn)}</div>
+      <div class="predict-unit">day${Math.abs(dtn) === 1 ? '' : 's'} late</div>
+      <div class="predict-date">expected · ${pad(nextDate.getDate())} ${MONTHS_SHORT[nextDate.getMonth()]}</div>`;
+  } else if (dtn === 0) {
+    card.classList.remove('predict-empty');
+    card.innerHTML = `
+      <div class="predict-label">Predicted</div>
+      <div class="predict-num">Today</div>
+      <div class="predict-unit">be gentle with yourself</div>`;
+  } else {
+    card.classList.remove('predict-empty');
+    card.innerHTML = `
+      <div class="predict-label">Next in</div>
+      <div class="predict-num">${dtn}</div>
+      <div class="predict-unit">day${dtn === 1 ? '' : 's'}</div>
+      <div class="predict-date">${pad(nextDate.getDate())} ${MONTHS_SHORT[nextDate.getMonth()]} ${nextDate.getFullYear()}</div>`;
+  }
+
+  // Stats
+  const cycleShown = avgCycle || settings.defaultCycle;
+  const periodShown = avgPeriod || settings.defaultPeriod;
+  const cycleIsReal = avgCycle !== null;
+  const periodIsReal = avgPeriod !== null;
+  statsRow.innerHTML = `
+    <div class="stat-tile">
+      <div class="stat-tile-label">Avg. cycle</div>
+      <div class="stat-tile-value ${cycleIsReal ? '' : 'empty'}">${cycleShown}<span class="unit">days</span></div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-tile-label">Avg. period</div>
+      <div class="stat-tile-value ${periodIsReal ? '' : 'empty'}">${periodShown}<span class="unit">days</span></div>
+    </div>`;
+}
+
+/* =================== TABS =================== */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.getAttribute('data-page');
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const page = document.getElementById('page-' + target);
+    page.offsetHeight;
+    page.classList.add('active');
+  });
+});
+
+/* =================== RÉGLAGES =================== */
+document.querySelectorAll('.seg-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const group = opt.getAttribute('data-group');
+    const val = opt.getAttribute('data-val');
+    document.querySelectorAll(`.seg-opt[data-group="${group}"]`).forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    if (group === 'presence') settings.presence = val;
+    if (group === 'defaultCycle') settings.defaultCycle = parseInt(val, 10);
+    if (group === 'defaultPeriod') settings.defaultPeriod = parseInt(val, 10);
+    saveAll();
+    renderPredict();
+    renderCalendar();
+    setGreeting(pickGreeting());
+  });
+});
+
+document.querySelectorAll('.toggle[data-key]').forEach(t => {
+  const key = t.getAttribute('data-key');
+  if (settings[key]) t.classList.add('on'); else t.classList.remove('on');
+  t.addEventListener('click', () => {
+    t.classList.toggle('on');
+    settings[key] = t.classList.contains('on');
+    saveAll();
+    renderCalendar();
+  });
+});
+
+/* =================== EXPORT / IMPORT / CLEAR =================== */
+document.getElementById('btn-export').addEventListener('click', () => {
+  const data = { settings, habits, habitLogs, cycleLogs, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `les-rituels-backup-${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Your records have been written down.');
+});
+
+document.getElementById('btn-import').addEventListener('click', () => {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (data.settings) settings = Object.assign({}, defaultSettings, data.settings);
+      if (data.habits) habits = data.habits;
+      if (data.habitLogs) habitLogs = data.habitLogs;
+      if (data.cycleLogs) cycleLogs = data.cycleLogs;
+      saveAll();
+      reloadAll();
+      toast('Your records have returned.');
+    } catch (err) {
+      toast('That file could not be read.');
+    }
+  };
+  input.click();
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+  openConfirm({
+    title: 'Begin again?',
+    text: 'Truly clear all rituals, all days, all notes? This cannot be undone.',
+    yes: 'Clear everything',
+    no: 'Keep my memory',
+    onYes: () => {
+      settings = Object.assign({}, defaultSettings);
+      habits = [];
+      habitLogs = {};
+      cycleLogs = {};
+      saveAll();
+      reloadAll();
+      toast('Begun anew.');
+    }
+  });
+});
+
+/* =================== CONFIRM MODAL =================== */
+let confirmCallback = null;
+function openConfirm({ title, text, yes, no, onYes }) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-text').textContent = text;
+  document.getElementById('confirm-yes').textContent = yes || 'Yes';
+  document.getElementById('confirm-no').textContent = no || 'No';
+  confirmCallback = onYes;
+  document.getElementById('confirm-modal').classList.add('open');
+}
+function closeConfirm() {
+  document.getElementById('confirm-modal').classList.remove('open');
+  confirmCallback = null;
+}
+document.getElementById('confirm-yes').addEventListener('click', () => {
+  const cb = confirmCallback;
+  closeConfirm();
+  if (cb) cb();
+});
+document.getElementById('confirm-no').addEventListener('click', closeConfirm);
+document.getElementById('confirm-modal').addEventListener('click', e => {
+  if (e.target.id === 'confirm-modal') closeConfirm();
+});
+
+/* =================== TOAST =================== */
+let toastTimer = null;
+function toast(message) {
+  const el = document.getElementById('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* =================== RELOAD ALL =================== */
+function reloadAll() {
+  // Sync settings UI
+  document.querySelectorAll('.seg-opt').forEach(opt => {
+    const group = opt.getAttribute('data-group');
+    const val = opt.getAttribute('data-val');
+    let activeVal;
+    if (group === 'presence') activeVal = settings.presence;
+    if (group === 'defaultCycle') activeVal = String(settings.defaultCycle);
+    if (group === 'defaultPeriod') activeVal = String(settings.defaultPeriod);
+    opt.classList.toggle('active', val === activeVal);
+  });
+  document.querySelectorAll('.toggle[data-key]').forEach(t => {
+    const key = t.getAttribute('data-key');
+    t.classList.toggle('on', !!settings[key]);
+  });
+
+  document.getElementById('today-meta').textContent = formatTodayMeta();
+  renderHabits();
+  renderCalendar();
+  renderPredict();
+  setGreeting(pickGreeting());
+}
+
+/* =================== INIT =================== */
+function init() {
+  reloadAll();
+}
+init();
+
+/* =================== SERVICE WORKER =================== */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
